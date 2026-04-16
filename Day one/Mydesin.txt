@@ -1,0 +1,173 @@
+## this is my design at first try 
+
+
+> users [icon: user, color: blue] {
+  id string pk
+  displayName string
+  role enum[ "truckowner " , "user "]
+  address string 
+}
+
+Trucks [icon: users, color: blue] {
+  id string pk
+  OwnerNmae string
+  earnings number 
+  inventory object 
+  menu array 
+  schedule object 
+  }
+
+order [color:green ]{
+  ordeID stirng 
+  coustormerId string 
+  orderDate datetime 
+  totalamount number 
+  status string 
+}
+OrderItems[color:red ]{
+  orderItemID string 
+  orderid string 
+  items stringMenu
+  status enum [pending , confirms , ready, picked ]
+  truckID string 
+}
+reviews[color: white]{
+  reviewiD string 
+  userID string
+  tuckID string
+  item string
+}
+payments[]{
+  paymentID string 
+  orderId string 
+  status emum [ pending , processing , done ]
+  method enum [ UPI , debit card , credit card ]
+}
+menu []{
+  menuid string 
+  truckon string 
+ imventoryused string 
+  itsm  enum [ kya kya hai ]
+}
+locations[]{
+  userlocation stirng 
+  trucklocation string 
+}
+schedule[]{
+  locations string 
+  time datetime
+  truckID string
+ }
+
+locations.userlocation - users.address
+schedule.truckID - Trucks.id
+locations.trucklocation - Trucks.schedule
+reviews.tuckID - Trucks.id
+reviews.userID > users.id
+reviews.item - menu.itsm
+payments.orderId - order.ordeID
+OrderItems.truckID > Trucks.id
+order.ordeID < OrderItems.orderid
+OrderItems.items > Trucks.menu
+Trucks.id - users.id
+Trucks.menu <> menu.menuid
+menu.truckon <> Trucks.id
+
+
+
+## after the ai review it 
+
+
+users [color : red ] {
+  id string pk
+  display_name string
+  email string
+  phone string
+  role enum [TRUCK_OWNER, CUSTOMER]
+  created_at datetime
+}
+
+trucks [color : blue] {
+  id string pk
+  owner_id string FK > users.id   // not OwnerName string
+  name string
+  license_plate string
+  created_at datetime
+}
+
+locations [color : green ]{
+  id string pk
+  name string
+  city string
+  latitude float
+  longitude float
+}
+
+schedule {
+  id string pk
+  truck_id string FK > trucks.id
+  location_id string FK > locations.id  // proper FK, not string
+  day_of_week enum [MON, TUE, WED, THU, FRI, SAT, SUN]
+  start_time time
+  end_time time
+}
+
+categories {
+  id string pk
+  name string
+}
+
+menu_items {
+  id string pk
+  truck_id string FK > trucks.id
+  category_id string FK > categories.id
+  name string          // "Burger", "Pizza" — each is a ROW not an enum
+  description string
+  price number
+  is_available boolean
+}
+
+inventory {
+  id string pk
+  truck_id string FK > trucks.id
+  item_name string
+  quantity number
+  unit string          // "kg", "litres", "pieces"
+}
+
+orders {
+  id string pk
+  customer_id string FK > users.id
+  truck_id string FK > trucks.id
+  schedule_id string FK > schedule.id
+  order_date datetime
+  total_amount number
+  status enum [PENDING, CONFIRMED, READY, PICKED_UP, CANCELLED]
+}
+
+order_items {
+  id string pk
+  order_id string FK > orders.id
+  menu_item_id string FK > menu_items.id  // FK not a string "items"
+  quantity number
+  price_at_order number   // snapshot of price — menu price can change later
+}
+
+payments {
+  id string pk
+  order_id string FK > orders.id
+  amount number
+  status enum [PENDING, PROCESSING, DONE, FAILED]
+  method enum [UPI, DEBIT_CARD, CREDIT_CARD, CASH]
+  paid_at datetime
+}
+
+reviews {
+  id string pk
+  user_id string FK > users.id
+  truck_id string FK > trucks.id
+  menu_item_id string FK > menu_items.id  // optional — review on specific item
+  rating number
+  comment strings
+  created_at datetime
+}
