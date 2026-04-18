@@ -1,0 +1,172 @@
+user[]{
+  id  unique pk 
+  name string 
+  email string 
+  password string 
+  phoneNo string 
+  role enum [trainer , client]
+}
+trainer[color:green]{
+  id string fk -  user.id
+  gender enum [male female other]
+  speiclaist string 
+  experince string 
+  age string 
+}
+client[color: red]{
+  id string fk - user.id
+  goal string 
+  age number 
+  gender enum [male female other] 
+  weight number 
+  hight number 
+  createdAt date 
+}
+payment[color:blue]{
+  paymentId unique pk 
+  mode enum [upi , creditcard , debitcard ]
+  subscroptionID fk - subscriptions.id
+  status enum [pending , completed , failed  ]
+  paidAt datetime 
+  typeOFpayment enum [ advance , refund , ontime ]
+}
+subscriptions[]{
+  subscroptionID unquie pk 
+  startedDate date 
+  planId fk > plan.id
+  endingDate date
+  type enum[ offline , online ]
+  clientID fk > client.id
+  trainer_id fk - trainer.id string fk
+}
+
+plan[]{
+  id unique pk 
+  trainrId fk > trainer.id string fk
+  title string 
+  description string 
+  price string 
+  discount? number 
+  type enum [ consultation ,coaching , live session ]
+
+}
+weekLy_checkins[]{
+  id unique pk 
+  clientID > client.id
+  date date
+  subscroptionID fk > subscriptions.subscroptionID
+}
+progress []{
+  id string pk
+  improvemnt fk - improvment.id
+  clientID fk - client.id
+  subscriptions fk - subscriptions.subscroptionID
+} 
+improvment[]{
+ id unique pk 
+ weightincrease number 
+ weightdecresae number 
+ bodyfat number 
+ other number 
+}
+session[]{
+  sessionId pk 
+  clientID fk > client.id
+  tranerid fk > trainer.id string fk
+  subscriptions fk > subscriptions.subscroptionID
+  scheduleAt date 
+  status enum [ haveto , completed , canclled ]
+}
+
+
+some improvement after reviewing 
+
+
+user[]{
+  id  unique pk 
+  name string 
+  email string 
+  password string 
+  phoneNo string 
+  role enum [trainer , client]
+}
+trainer[color:green]{
+  id string fk -  user.id
+  gender enum [male female other]
+  speiclaist string 
+  experince string 
+  BIO string 
+  age string 
+}
+client[color: red]{
+  id string fk - user.id
+  goal string 
+  age number 
+  gender enum [male female other] 
+  weight number 
+  hight number 
+  createdAt date 
+}
+payment[color:blue]{
+  paymentId unique pk 
+  mode enum [upi , creditcard , debitcard ]
+  subscroptionID fk - subscriptions.id
+  status enum [pending , completed , failed  ]
+  paidAt datetime 
+  amount number 
+  currency string 
+
+  typeOFpayment enum [ advance , refund , ontime ]
+}
+subscriptions[]{
+  subscroptionID unquie pk 
+  startedDate date 
+  planId fk > plan.id
+  endingDate date
+  type enum[ offline , online ]
+  clientID fk > client.id
+  status enum [active , pause , expire ]
+
+  trainer_id fk - trainer.id string fk
+}
+
+plan[]{
+  id unique pk 
+  trainrId fk > trainer.id string fk
+  title string 
+  description string 
+  price string 
+  discount? number 
+  type enum [ consultation ,coaching , live session ]
+
+}
+weekLy_checkins[]{
+  id unique pk 
+  clientID > client.id
+  date date
+  feedback string 
+  ratting number 
+  subscroptionID fk > subscriptions.subscroptionID
+}
+progress []{
+  id string pk
+  improvemnt fk - improvment.id
+  clientID fk - client.id
+  subscriptions fk - subscriptions.subscroptionID
+} 
+improvment[]{
+ id unique pk 
+ weightincrease number 
+ weightdecresae number 
+ bodyfat number 
+ other number 
+}
+session[]{
+  sessionId pk 
+  clientID fk > client.id
+  tranerid fk > trainer.id string fk
+  subscriptions fk > subscriptions.subscroptionID
+  scheduleAt date 
+   type enum [consultation, live, checkin]
+  status enum [ scheduled , completed , canclled ]
+}
